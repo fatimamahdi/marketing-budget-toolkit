@@ -51,6 +51,8 @@ Guide: [`docs/how-to-build-your-marketing-budget-and-forecast.md`](docs/how-to-b
 
 ### Install
 
+[طريقة استخدام الأداة بالعربي](#طريقة-استخدام-الأداة-بالعربي)
+
 The skills follow the open Agent Skills format (`SKILL.md`). They work in Claude Code, Claude and other tools that read that format.
 
 Claude Code, for one project:
@@ -83,6 +85,30 @@ pip install openpyxl
 ```bash
 python skills/marketing-budget-builder/scripts/build_workbook.py --brief skills/cmo-annual-brief/assets/brief.example.json --out my-budget.xlsx
 ```
+
+### طريقة استخدام الأداة بالعربي
+
+ابدأ من هدف الإيرادات، مو من ميزانية السنة الماضية. احسب كم تتوقع أن تحقق من دون إنفاق تسويقي إضافي، ثم استخدم الفرق لتقدير عدد العملاء الجدد والعملاء المحتملين الذين تحتاجهم، وتكلفة الوصول إليهم.
+
+#### ١. استخدم القالب بدون ذكاء اصطناعي
+
+1. نزّل [القالب الفارغ](templates/marketing-budget-forecast-toolkit-blank.xlsx) وافتحه في Excel أو استورده في Google Sheets. إذا تبغى تشوف النتيجة قبل ما تبدأ، افتح [المثال المعبأ](templates/marketing-budget-forecast-toolkit.xlsx). أرقامه افتراضية وليست معياراً للسوق.
+2. في `1 CMO Brief`، أدخل هدف الإيرادات، نتائج السنة الماضية، وافتراضات التحويل والتكلفة في خلايا الإدخال فقط. استخدم الإيرادات بدون ضريبة القيمة المضافة، وافصل العملاء المحتملين من الإعلانات عن القنوات غير المدفوعة.
+3. حدّد مؤشرات الأداء في `2 KPIs`، واضبط المواسم في `3 Seasonality`. اربط كل قناة بمرحلتها في `4 Funnel Map`، ثم وزّع الإنفاق على الأشهر في `5 Budget Plan`.
+4. افتح `6 Forecast` وقارن بين **ما يتطلبه الهدف** و**ما تتوقع أن تحققه الميزانية الحالية**. إذا بقيت فجوة، راجع افتراضات التحويل أو التكلفة قبل زيادة الإنفاق. تابع الفرق بين المخطط والفعلي شهرياً في `7 Plan vs Actual`.
+
+#### ٢. استخدم مهارات الذكاء الاصطناعي (اختياري)
+
+في **Claude Code**، نفّذ الأمرين في قسم [التثبيت](#install) من مجلد مشروعك. إذا تبي المهارات متاحة لكل مشاريعك، انسخها إلى `~/.claude/skills/` بدل مجلد المشروع. في **Claude على الويب أو تطبيق سطح المكتب**، اضغط مجلد كل مهارة تحتاجها بصيغة ZIP وارفعه من **Settings → Capabilities → Skills**.
+
+| متى تستخدمها؟ | المهارة | مثال على الطلب |
+| --- | --- | --- |
+| تبدأ من الصفر | [`cmo-annual-brief`](skills/cmo-annual-brief) | «اسألني عن هدف الإيرادات ونتائج السنة الماضية وافتراضات التحويل، واحفظ الإجابات في `brief.json`.» |
+| تبي تعرف هل الخطة توصل للهدف | [`marketing-forecast-builder`](skills/marketing-forecast-builder) | «ابنِ التوقع من ملف `brief.json` بثلاثة سيناريوهات، ووضّح الفجوة لكل سيناريو.» |
+| تبي تحوّل التوقع إلى ميزانية | [`marketing-budget-builder`](skills/marketing-budget-builder) | «ابنِ ملف Excel من بيانات الخطة، ووزّع الإنفاق حسب مراحل رحلة العميل ومواسم السنة.» |
+| عندك ميزانية جاهزة | [`marketing-budget-audit`](skills/marketing-budget-audit) | «راجع الميزانية قبل عرضها على المالية، وبيّن الافتراضات غير المدعومة والفجوة بين الخطة والهدف.» |
+
+راجع الافتراضات مع فريق المالية قبل اعتماد الميزانية. [صفحة الأداة بالعربي](https://fatimamahdi.com/ar/marketing-budget-toolkit/)
 
 ## Ten rules
 
