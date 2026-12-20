@@ -8,6 +8,8 @@ It contains three things:
 2. **A guide** on how to build next year's forecast and budget.
 3. **Four AI skills** that interview you, build the forecast and the workbook, and audit a budget you already have.
 
+**Quick start:** [Set up ChatGPT or Claude](#install) and follow the [workflow and copy-ready prompts](#workflow-and-copy-ready-prompts). [سير العمل والأوامر باللغة العربية](#سير-العمل-وأوامر-جاهزة-للنسخ).
+
 Landing page and walkthrough: <https://fatimamahdi.com/marketing-budget-toolkit>
 
 ## The idea
@@ -53,28 +55,49 @@ Guide: [`docs/how-to-build-your-marketing-budget-and-forecast.md`](docs/how-to-b
 
 [طريقة استخدام الأداة باللغة العربية](#طريقة-استخدام-الأداة-باللغة-العربية)
 
-The skills follow the open Agent Skills format (`SKILL.md`). They work in Claude Code, Claude and other tools that read that format.
+These skills use the open Agent Skills format (`SKILL.md`).
 
-Claude Code, for one project:
+- **ChatGPT:** In a [chat with file uploads](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt), attach the relevant `SKILL.md`, any supporting files it references, and your inputs (for example, `brief.json` or a workbook). Paste a prompt below. This lets ChatGPT follow the skill in that chat without installing it. If you already have the skill available in ChatGPT desktop, select it with `@`.
+- **Claude (web or desktop):** Enable code execution and file creation if required. ZIP each complete skill folder, upload it under [Customize → Skills](https://claude.ai/customize/skills), and enable it. Attach your inputs and paste a prompt below. See [Claude's official guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+For **Claude Code** or **Codex**, first clone the toolkit from your project folder:
 
 ```bash
 git clone https://github.com/fatimamahdi/marketing-budget-toolkit.git
 ```
 
+**Claude Code:**
+
 ```bash
 mkdir -p .claude/skills && cp -R marketing-budget-toolkit/skills/* .claude/skills/
 ```
 
-For all your projects, copy to `~/.claude/skills/` instead. In Claude (web or desktop), zip one skill folder and upload it under Settings, Capabilities, Skills.
+For all your Claude Code projects, use `~/.claude/skills/` instead.
+
+**OpenAI Codex:** From the same project folder, copy the skills to the location in the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills):
+
+```bash
+mkdir -p .agents/skills && cp -R marketing-budget-toolkit/skills/* .agents/skills/
+```
+
+Use `~/.agents/skills/` for all your Codex projects. Select the skill with `$` in Codex.
 
 ### Use
 
-Ask in plain language:
+#### Workflow and copy-ready prompts
 
-- "Run the CMO annual brief for 2027."
-- "How much budget do I need to reach SAR 14 million?"
-- "Build the marketing budget workbook from my brief."
-- "Audit this budget before my CFO review."
+**New budget:** brief → forecast → workbook → audit. **Existing budget:** start with the audit. Keep each output in the same chat or project for the next step.
+
+| Step | What to provide | Prompt to paste in ChatGPT or Claude |
+| --- | --- | --- |
+| 1. Brief | Target, baseline, actuals and constraints | Use `cmo-annual-brief` to interview me about next year's marketing plan, one round at a time. Save the answers in `brief.json`, ask for missing figures and label any assumptions. |
+| 2. Forecast | `brief.json` and planned spend, if available | Use `marketing-forecast-builder` with `brief.json`. Show how many new customers and leads the target requires and the cost of lead generation and conversion. Compare low, base and high conversion scenarios, and show the gap between the target and what the budget can buy. |
+| 3. Workbook | `brief.json` and the forecast findings | Use `marketing-budget-builder` to create the Excel workbook. Allocate spend by funnel stage and month using seasonality. Check that the Summary matches the budget lines, and show any shortfall without changing my assumptions. |
+| 4. Audit | A new or existing budget workbook | Use `marketing-budget-audit` to review the attached budget. Rank the fixes, cite the sheet and cell range for each finding, and leave my workbook unchanged. |
+
+**One prompt for the full workflow:**
+
+> Help me build next year's marketing budget. Start with `cmo-annual-brief` and ask the first round of questions. Once I confirm `brief.json`, run `marketing-forecast-builder`, then `marketing-budget-builder`, and finally `marketing-budget-audit`. Use revenue excluding VAT, flag assumptions, and tell me if a required file or tool is unavailable.
 
 To build the workbook without an AI assistant:
 
@@ -99,14 +122,24 @@ python skills/marketing-budget-builder/scripts/build_workbook.py --brief skills/
 
 #### ٢. استخدام مهارات الذكاء الاصطناعي (اختياري)
 
-في **Claude Code**، نفّذ الأمرين في قسم [التثبيت](#install) من مجلد مشروعك. لإتاحة المهارات في جميع مشاريعك، انسخها إلى `~/.claude/skills/` بدل مجلد المشروع. في **Claude على الويب أو تطبيق سطح المكتب**، اضغط مجلّد كل مهارة تحتاج إليها في ملف بصيغة ZIP، ثم ارفعه من **Settings → Capabilities → Skills**.
+- **ChatGPT:** في [محادثة تدعم رفع الملفات](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)، أرفق ملف `SKILL.md` للمهارة المطلوبة والملفات المساندة التي تشير إليها التعليمات، ثم أرفق مدخلاتك، مثل `brief.json` أو ملف الميزانية. انسخ الأمر المناسب أدناه. تتيح هذه الطريقة استخدام المهارة في المحادثة دون تثبيتها. إذا كانت المهارة متاحة بالفعل في تطبيق ChatGPT لسطح المكتب، فاخترها باستخدام `@`.
+- **Claude على الويب أو تطبيق سطح المكتب:** فعّل تنفيذ التعليمات البرمجية وإنشاء الملفات عند الحاجة، واضغط مجلّد كل مهارة بالكامل في ملف ZIP، ثم ارفعه وفعّله من [Customize → Skills](https://claude.ai/customize/skills). أرفق مدخلاتك وانسخ الأمر المناسب. راجع [دليل Claude الرسمي](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+- **Claude Code وCodex:** اتبع [أوامر التثبيت](#install) لنسخ مجلّدات المهارات كاملةً إلى المسار الخاص بكل أداة.
 
-| متى تستخدمها؟ | المهارة | مثال على الطلب |
+#### سير العمل وأوامر جاهزة للنسخ
+
+**لبناء ميزانية جديدة:** ابدأ بالموجز السنوي، ثم أعدّ التوقّعات، وأنشئ ملف الميزانية، ودقّقه. **لمراجعة ميزانية قائمة:** ابدأ بالتدقيق مباشرةً. احتفظ بكل مخرج في المحادثة أو المشروع نفسه لاستخدامه في الخطوة التالية.
+
+| الخطوة | ما تحتاج إلى تقديمه | الأمر الجاهز للنسخ في ChatGPT أو Claude |
 | --- | --- | --- |
-| إعداد الموجز من البداية | [`cmo-annual-brief`](skills/cmo-annual-brief) | «اسألني عن هدف الإيرادات ونتائج السنة الماضية وافتراضات التحويل، واحفظ الإجابات في `brief.json`.» |
-| تقدير فرص بلوغ هدف الإيرادات | [`marketing-forecast-builder`](skills/marketing-forecast-builder) | «ابنِ التوقع من ملف `brief.json` بثلاثة سيناريوهات، ووضّح الفجوة لكل سيناريو.» |
-| تحويل توقّعات الإيرادات إلى ميزانية | [`marketing-budget-builder`](skills/marketing-budget-builder) | «ابنِ ملف Excel من بيانات الخطة، ووزّع الإنفاق حسب مراحل رحلة العميل ومواسم السنة.» |
-| مراجعة ميزانية قائمة | [`marketing-budget-audit`](skills/marketing-budget-audit) | «راجع الميزانية قبل عرضها على المالية، وبيّن الافتراضات غير المدعومة والفجوة بين الخطة والهدف.» |
+| ١. الموجز السنوي | الهدف والإيرادات الأساسية والنتائج الفعلية والقيود | استخدم مهارة `cmo-annual-brief` لطرح أسئلة خطة التسويق للعام المقبل، جولةً واحدة في كل مرة. احفظ الإجابات في `brief.json`، واسألني عن الأرقام الناقصة، وميّز الافتراضات عن الحقائق. |
+| ٢. التوقّعات | `brief.json` والإنفاق المخطّط إن وُجد | استخدم مهارة `marketing-forecast-builder` مع ملف `brief.json`. احسب عدد العملاء الجدد والعملاء المحتملين اللازمين، وتكلفة استقطاب العملاء المحتملين وتحويلهم. قارن سيناريوهات التحويل المنخفض والأساسي والمرتفع، وبيّن الفجوة بين الهدف وما تتيحه الميزانية. |
+| ٣. ملف الميزانية | `brief.json` ونتائج التوقّعات | استخدم مهارة `marketing-budget-builder` لإنشاء ملف Excel. وزّع الإنفاق على مراحل رحلة العميل وعلى الأشهر وفق الموسمية. تحقّق من تطابق الملخّص مع بنود الميزانية، وأظهر أي عجز من دون تغيير افتراضاتي. |
+| ٤. التدقيق | ملف الميزانية الجديد أو القائم | استخدم مهارة `marketing-budget-audit` لتدقيق الميزانية المرفقة. رتّب التصحيحات حسب الأولوية، واذكر ورقة العمل ونطاق الخلايا لكل ملاحظة، واترك الملف دون تعديل. |
+
+**أمر واحد لبدء سير العمل كاملاً:**
+
+> ساعدني في بناء ميزانية التسويق للعام المقبل. ابدأ بمهارة `cmo-annual-brief` واطرح عليّ أسئلة الجولة الأولى. بعد أن أعتمد `brief.json`، استخدم `marketing-forecast-builder` لإعداد التوقّعات، ثم `marketing-budget-builder` لإنشاء الملف، ثم `marketing-budget-audit` لتدقيقه. استخدم الإيرادات دون ضريبة القيمة المضافة، وميّز الافتراضات، وأبلغني إذا لم يتوافر ملف أو أداة لازمة لأي خطوة.
 
 راجع الافتراضات مع فريق المالية قبل اعتماد الميزانية. [صفحة الأداة باللغة العربية](https://fatimamahdi.com/ar/marketing-budget-toolkit/)
 
