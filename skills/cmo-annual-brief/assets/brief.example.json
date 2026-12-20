@@ -1,0 +1,675 @@
+{
+  "company": "Example Co",
+  "department": "Marketing",
+  "cmo_name": "Example CMO",
+  "year": 2027,
+  "currency": "SAR",
+  "business_model": "B2C subscription or app",
+  "market": "Saudi Arabia",
+  "company_stage": "Established",
+  "s1_spend_ly": 744000,
+  "s2_spend_ly": 240000,
+  "leads_ly": 30000,
+  "paid_leads_ly": 22500,
+  "customers_ly": 2400,
+  "revenue_last_year": 10000000,
+  "revenue_target": 14000000,
+  "baseline_revenue": 8000000,
+  "lead_definition": "Registration",
+  "revenue_per_customer": 1800,
+  "gross_margin": 0.6,
+  "conv_base": null,
+  "scenario_spread": 0.25,
+  "scenario": "Base",
+  "organic_share": null,
+  "cost_per_lead": 30,
+  "conversion_cost": 90,
+  "budget_ceiling": 0.15,
+  "contingency": 0.05,
+  "capacity_per_month": 350,
+  "promo_limit": 0.03,
+  "priorities": [
+    "Grow revenue 40% without raising CAC",
+    "Launch the premium tier in September",
+    "Lift renewal rate from 72% to 78%"
+  ],
+  "segments": "Riyadh and Jeddah first; test the Eastern Province in H2",
+  "launches": "Premium tier, September. Mobile app redesign, April.",
+  "protected": "Brand tracking study and CRM platform",
+  "constraint": "Two-person performance team; attribution data only reliable from March",
+  "risks": [
+    [
+      "Cost per lead rises in Q4 auction pressure",
+      "High",
+      "Shift 15% of Q4 spend to owned and CRM; lock influencer rates early"
+    ],
+    [
+      "Conversion stays at the low scenario",
+      "High",
+      "Review weekly; hold 5% contingency; fix onboarding before scaling spend"
+    ],
+    [
+      "Premium launch slips past September",
+      "Medium",
+      "Keep launch budget flexible; move flight by month in the Budget Plan"
+    ]
+  ],
+  "seasonality": {
+    "method": "Driver-based",
+    "base_days": 22,
+    "floor": 0.35,
+    "drag": 0.35,
+    "months": [
+      {
+        "days": 22,
+        "intensity": 1.0,
+        "slow": 0.0,
+        "lift": 0.0,
+        "factor": "Normal trading",
+        "notes": "New-year planning; budgets reset"
+      },
+      {
+        "days": 20,
+        "intensity": 0.9,
+        "slow": 0.7,
+        "lift": 0.0,
+        "factor": "Ramadan starts (about 8 Feb)",
+        "notes": "Founding Day 22 Feb. Shorter working hours"
+      },
+      {
+        "days": 18,
+        "intensity": 1.0,
+        "slow": 0.3,
+        "lift": 0.1,
+        "factor": "Eid al-Fitr (about 10 Mar)",
+        "notes": "Slow first third, then post-Eid recovery"
+      },
+      {
+        "days": 22,
+        "intensity": 1.1,
+        "slow": 0.0,
+        "lift": 0.0,
+        "factor": "Spring peak",
+        "notes": "Full month of trading after Eid"
+      },
+      {
+        "days": 20,
+        "intensity": 1.0,
+        "slow": 0.15,
+        "lift": 0.0,
+        "factor": "Eid al-Adha (about 16 May)",
+        "notes": "Hajj season; one slow week"
+      },
+      {
+        "days": 22,
+        "intensity": 0.9,
+        "slow": 0.2,
+        "lift": 0.0,
+        "factor": "Summer begins",
+        "notes": "School holidays start late June"
+      },
+      {
+        "days": 22,
+        "intensity": 0.7,
+        "slow": 0.6,
+        "lift": 0.0,
+        "factor": "Summer travel: lowest month",
+        "notes": "Use for testing creative and fixing the funnel"
+      },
+      {
+        "days": 22,
+        "intensity": 0.8,
+        "slow": 0.4,
+        "lift": 0.1,
+        "factor": "Back to school (late Aug)",
+        "notes": "Demand returns in the last ten days"
+      },
+      {
+        "days": 21,
+        "intensity": 1.1,
+        "slow": 0.0,
+        "lift": 0.1,
+        "factor": "National Day (23 Sep)",
+        "notes": "Premium tier launch"
+      },
+      {
+        "days": 22,
+        "intensity": 1.2,
+        "slow": 0.0,
+        "lift": 0.0,
+        "factor": "Autumn peak",
+        "notes": "Main events and exhibitions season"
+      },
+      {
+        "days": 21,
+        "intensity": 1.2,
+        "slow": 0.0,
+        "lift": 0.2,
+        "factor": "White Friday offers",
+        "notes": "Highest paid-media prices of the year"
+      },
+      {
+        "days": 22,
+        "intensity": 1.0,
+        "slow": 0.1,
+        "lift": 0.05,
+        "factor": "Year-end offers",
+        "notes": "Late-December slowdown"
+      }
+    ]
+  },
+  "kpis": [
+    [
+      "North star",
+      "Revenue (net of VAT)",
+      "@revenue_last_year",
+      "@revenue_target",
+      "SAR",
+      "Finance system",
+      "CEO",
+      "Monthly"
+    ],
+    [
+      "Awareness",
+      "Aided brand awareness",
+      0.18,
+      0.25,
+      "%",
+      "Brand tracking study",
+      "Brand lead",
+      "Quarterly"
+    ],
+    [
+      "Awareness",
+      "Branded search volume",
+      9000,
+      14000,
+      "searches / month",
+      "Search console",
+      "Brand lead",
+      "Monthly"
+    ],
+    [
+      "Consideration",
+      "Leads (total)",
+      "@leads_ly",
+      "@fc:leads_need",
+      "leads / year",
+      "CRM",
+      "Growth lead",
+      "Weekly"
+    ],
+    [
+      "Consideration",
+      "Cost per lead",
+      "@cpl_ly",
+      "@cost_per_lead",
+      "SAR",
+      "Ad platforms + CRM",
+      "Growth lead",
+      "Weekly"
+    ],
+    [
+      "Conversion",
+      "New customers",
+      "@customers_ly",
+      "@fc:cust_need",
+      "customers / year",
+      "CRM",
+      "Growth lead",
+      "Weekly"
+    ],
+    [
+      "Conversion",
+      "Lead to customer rate",
+      "@conv_ly",
+      "@conv_base",
+      "%",
+      "CRM",
+      "Growth lead",
+      "Monthly"
+    ],
+    [
+      "Conversion",
+      "Blended CAC",
+      "@cac_ly",
+      370,
+      "SAR",
+      "This workbook",
+      "CMO",
+      "Monthly"
+    ],
+    [
+      "Retention",
+      "Retention or renewal rate",
+      0.72,
+      0.78,
+      "%",
+      "Billing system",
+      "CRM lead",
+      "Monthly"
+    ],
+    [
+      "Retention",
+      "Revenue from existing customers",
+      7200000,
+      "@baseline_revenue",
+      "SAR",
+      "Finance system",
+      "CRM lead",
+      "Monthly"
+    ],
+    [
+      "Advocacy",
+      "Referral share of new customers",
+      0.06,
+      0.1,
+      "%",
+      "CRM",
+      "CRM lead",
+      "Quarterly"
+    ],
+    [
+      "Efficiency",
+      "Marketing spend as % of revenue",
+      0.16,
+      "@budget_ceiling",
+      "%",
+      "This workbook",
+      "CMO",
+      "Monthly"
+    ]
+  ],
+  "lines": [
+    [
+      "Awareness",
+      "Snapchat · Story and Spotlight video",
+      "Always-on reach, 18-34",
+      "Paid media",
+      90000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Awareness",
+      "TikTok · In-feed video",
+      "Always-on reach",
+      "Paid media",
+      80000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Awareness",
+      "YouTube · In-stream skippable video",
+      "Brand film",
+      "Paid media",
+      70000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Awareness",
+      "Influencers · Macro and celebrity",
+      "Premium tier launch",
+      "Brand",
+      60000,
+      "Even",
+      "Sep",
+      "Nov"
+    ],
+    [
+      "Awareness",
+      "OOH · Billboards and road signs",
+      "Riyadh and Jeddah, launch burst",
+      "Brand",
+      100000,
+      "Even",
+      "Oct",
+      "Nov"
+    ],
+    [
+      "Consideration",
+      "Meta · Feed image and carousel",
+      "Drive registrations",
+      "Paid media",
+      110000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Consideration",
+      "LinkedIn · Sponsored content",
+      "Decision-maker audience",
+      "Paid media",
+      60000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Consideration",
+      "SEO · Content and technical SEO",
+      "Category and comparison pages",
+      "Content",
+      80000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Consideration",
+      "Content · Blog, guides and reports",
+      "One flagship guide per quarter",
+      "Content",
+      50000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Consideration",
+      "Influencers · Micro and niche creators",
+      "Reviews and how-to content",
+      "Brand",
+      70000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Consideration",
+      "Events · Trade shows and exhibitions",
+      "One main exhibition",
+      "Brand",
+      80000,
+      "Even",
+      "Oct",
+      "Oct"
+    ],
+    [
+      "Conversion",
+      "Google Search · Brand keywords",
+      "Protect brand demand",
+      "Paid media",
+      40000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Conversion",
+      "Google Search · Non-brand keywords",
+      "High-intent category terms",
+      "Paid media",
+      120000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Conversion",
+      "Meta · Retargeting",
+      "Registered, not yet paying",
+      "Paid media",
+      60000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Conversion",
+      "Meta · Lead forms",
+      "Demo and callback requests",
+      "Paid media",
+      50000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Conversion",
+      "Promotions · Promo codes, discounts and bundles",
+      "White Friday offer",
+      "CRM",
+      30000,
+      "Even",
+      "Nov",
+      "Nov"
+    ],
+    [
+      "Retention",
+      "Email · Nurture and onboarding flows",
+      "First 30 days",
+      "CRM",
+      30000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Retention",
+      "WhatsApp · Broadcast and automation",
+      "Renewal reminders",
+      "CRM",
+      40000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Retention",
+      "Loyalty · Points and rewards programme",
+      "Renewal incentive",
+      "CRM",
+      30000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Retention",
+      "Meta · Customer list retargeting (existing customers)",
+      "Renewal audience, 30 days before expiry",
+      "Paid media",
+      20000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Retention",
+      "Events · Customer events and roundtables",
+      "Annual customer day",
+      "Brand",
+      30000,
+      "Even",
+      "May",
+      "May"
+    ],
+    [
+      "Advocacy",
+      "Referral · Refer-a-friend programme",
+      "Reward per referred customer",
+      "CRM",
+      40000,
+      "Follow seasonality",
+      "",
+      ""
+    ],
+    [
+      "Advocacy",
+      "Reviews · Ratings and review generation",
+      "App store and Google reviews",
+      "CRM",
+      20000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Tools and platforms",
+      "Tools · Web and app analytics",
+      "",
+      "Marketing ops",
+      20000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Tools and platforms",
+      "Tools · CRM",
+      "",
+      "Marketing ops",
+      60000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Tools and platforms",
+      "Tools · Customer engagement platform (e.g. CleverTap, MoEngage, Braze)",
+      "Push, in-app, email and WhatsApp journeys",
+      "Marketing ops",
+      40000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Tools and platforms",
+      "Tools · Mobile measurement partner and attribution (e.g. Adjust, AppsFlyer)",
+      "Install and event attribution",
+      "Marketing ops",
+      15000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Tools and platforms",
+      "Tools · SEO and AI-visibility tools",
+      "",
+      "Content",
+      20000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Tools and platforms",
+      "Tools · Design, video and stock libraries",
+      "",
+      "Brand",
+      15000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Tools and platforms",
+      "Tools · Team subscriptions and seats (per user licences)",
+      "Seats for the marketing team",
+      "CMO",
+      10000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "People and agencies",
+      "Agency · Brand and creative",
+      "Retainer",
+      "CMO",
+      120000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "People and agencies",
+      "Agency · Media buying",
+      "Retainer",
+      "CMO",
+      90000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "People and agencies",
+      "People · Freelancers and contractors",
+      "Design and copy overflow",
+      "CMO",
+      50000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Content and production",
+      "Production · Brand films and ad filming",
+      "Launch film",
+      "Brand",
+      80000,
+      "Even",
+      "Jul",
+      "Aug"
+    ],
+    [
+      "Content and production",
+      "Production · Photography and studio shoots",
+      "",
+      "Brand",
+      20000,
+      "Even",
+      "Apr",
+      "Apr"
+    ],
+    [
+      "Content and production",
+      "Production · Copywriting and translation (Arabic and English)",
+      "",
+      "Content",
+      30000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Content and production",
+      "Production · Short-form social video",
+      "",
+      "Content",
+      20000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Research and measurement",
+      "Research · Brand tracking study",
+      "Two waves",
+      "CMO",
+      25000,
+      "Even",
+      "",
+      ""
+    ],
+    [
+      "Research and measurement",
+      "Research · Market and customer research",
+      "Premium tier pricing",
+      "CMO",
+      15000,
+      "Even",
+      "Mar",
+      "Apr"
+    ]
+  ]
+}
